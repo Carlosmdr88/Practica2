@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulario PDF</title>
+
+    <!-- Librería jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<form id="formulario">
+    <label>Nombre:</label>
+    <input type="text" id="nombre" required><br><br>
+
+    <label>Consulta:</label>
+    <textarea id="consulta" required></textarea><br><br>
+
+    <button type="submit">Enviar</button>
+</form>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    let nombre = document.getElementById("nombre").value;
+    let consulta = document.getElementById("consulta").value;
+
+    doc.text("Consulta del usuario", 10, 10);
+    doc.text("Nombre: " + nombre, 10, 20);
+    doc.text("Consulta: " + consulta, 10, 30);
+
+    doc.save("consulta.pdf");
+});
+</script>
+
+</body>
+</html>
